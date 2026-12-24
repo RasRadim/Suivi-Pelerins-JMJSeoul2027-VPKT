@@ -5,81 +5,345 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inscription Pèlerins — JMJ Séoul 2027 (VPKT Madagascar)</title>
   <style>
-    :root { --navy: #1b365d; --slate: #334e68; --bg: #f4f7fa; --card: #ffffff; --border: #cbd5e1; --ok: #166534; --ok-bg: #dcfce7; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: #0f172a; margin: 0; padding: 24px; }
-    .wrap { max-width: 820px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(15,23,42,.06); }
-    header { background: linear-gradient(135deg, var(--navy), var(--slate)); color: #fff; padding: 24px; }
-    header h1 { margin: 0 0 6px; font-size: 20px; }
-    header p { margin: 0; font-size: 13px; opacity: .9; }
-    form { padding: 24px; display: grid; gap: 20px; }
-    fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
-    legend { font-weight: 700; color: var(--navy); padding: 0 8px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
-    input, select, textarea { padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
-    button { background: var(--navy); color: #fff; border: none; padding: 12px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 15px; }
-    button:disabled { opacity: .6; cursor: not-allowed; }
+    :root {
+      --navy: #1b365d;
+      --slate: #334e68;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
+      --warn: #92400e;
+      --warn-bg: #fef3c7;
+      --err: #991b1b;
+      --err-bg: #fee2e2;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: #0f172a;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, .06);
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--slate));
+      color: #fff;
+      padding: 24px 28px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 21px; }
+    header p { margin: 0; font-size: 13px; opacity: .92; }
+    form { padding: 24px 28px; display: grid; gap: 20px; }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px 18px;
+      margin: 0;
+    }
+    legend {
+      font-weight: 700;
+      color: var(--navy);
+      padding: 0 8px;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .req { color: #b91c1c; }
+    input, select, textarea {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(27, 54, 93, .14);
+    }
+    .badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: #86efac; }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: #fcd34d; }
+    .badge.err { background: var(--err-bg); color: var(--err); border-color: #fca5a5; }
+    .note {
+      font-size: 12px;
+      color: #475569;
+      margin: 4px 0 0;
+    }
+    .check-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 500;
+      font-size: 13px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .commitment-box {
+      font-size: 12.5px;
+      color: #334155;
+      background: #f8fafc;
+      border-left: 3px solid var(--navy);
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .commitment-box ul { margin: 6px 0 0 18px; padding: 0; }
+    button {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    button:hover { background: #142a4a; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
     .msg { padding: 12px 16px; border-radius: 8px; display: none; font-size: 14px; }
     .msg.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
-    .msg.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .msg.err { display: block; background: var(--err-bg); color: var(--err); border: 1px solid #fca5a5; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <h1>Inscription &amp; Dépôt de Dossiers — JMJ Séoul 2027</h1>
-      <p>VPKT Madagascar • Tarif de référence : 16 906 000 Ar (440 $ Saram-pivahinianana + 14 750 000 Ar frais d'organisation)</p>
+      <p>VOVONAM-PIRENENA KATOLIKAN’NY TANORA (VPKT) • Fédération Nationale Catholique des Jeunes — Madagascar</p>
+      <p style="margin-top:4px;opacity:.85;">XLIe Journées Mondiales de la Jeunesse (Séoul, 03 au 08 août 2027) • Tarif de référence : 16 906 000 Ar (440 $ + 14 750 000 Ar)</p>
     </header>
+
     <form id="inscriptionForm">
+      <!-- BRANCHE 1 : IDENTITÉ, ÉTAT CIVIL, PAROISSE & CONTACT -->
       <fieldset>
-        <legend>Branche 1 — Identité &amp; Contact</legend>
+        <legend>Branche 1 — Identité, État civil &amp; Contact</legend>
+        <p class="note" style="margin-bottom:12px;">
+          Le <strong>matricule (JMJ27-XXX)</strong> est généré automatiquement à l'envoi du formulaire.
+        </p>
         <div class="grid">
-          <label>Matricule (optionnel si nouveau) <input name="matricule" placeholder="JMJ27-003" /></label>
-          <label>Nom &amp; Prénoms * <input name="nom_prenoms" required /></label>
-          <label>Date de naissance * <input type="date" name="date_naissance" required /></label>
-          <label>Diocèse / Paroisse * <input name="diocese_paroisse" required /></label>
-          <label>Téléphone * <input name="telephone" required /></label>
-          <label>Email * <input type="email" name="email" required /></label>
-          <label>Contact urgence <input name="contact_urgence" /></label>
+          <label>Nom <span class="req">*</span>
+            <input name="nom" required placeholder="Ex: RAKOTO" />
+          </label>
+          <label>Prénoms <span class="req">*</span>
+            <input name="prenoms" required placeholder="Ex: Jean Baptiste" />
+          </label>
+          <label>Date de naissance <span class="req">*</span>
+            <input type="date" name="date_naissance" required />
+          </label>
+          <label>Lieu de naissance <span class="req">*</span>
+            <input name="lieu_naissance" required />
+          </label>
+          <label>Sexe <span class="req">*</span>
+            <select name="sexe" required>
+              <option value="">-- Sélectionner --</option>
+              <option value="Masculin">Masculin</option>
+              <option value="Féminin">Féminin</option>
+            </select>
+          </label>
+          <label>Nationalité actuelle <span class="req">*</span>
+            <input name="nationalite" required value="Malagasy" />
+          </label>
+          <label>État civil <span class="req">*</span>
+            <select name="etat_civil" id="etatCivilSelect" required>
+              <option value="">-- Sélectionner --</option>
+              <option value="Célibataire">Célibataire</option>
+              <option value="Marié(e)">Marié(e)</option>
+              <option value="Divorcé(e)">Divorcé(e)</option>
+              <option value="Veuf(ve)">Veuf(ve)</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </label>
+          <label id="etatCivilAutreWrap" class="hidden">Préciser l'état civil
+            <input name="etat_civil_autre" />
+          </label>
+          <label id="conjointWrap" class="hidden">Nom et Prénoms du conjoint
+            <input name="nom_conjoint" />
+          </label>
+          <label>CIN N° <span class="req">*</span>
+            <input name="cin_numero" required />
+          </label>
+          <label>CIN délivré le <span class="req">*</span>
+            <input type="date" name="cin_date" required />
+          </label>
+          <label>CIN délivré à <span class="req">*</span>
+            <input name="cin_lieu" required />
+          </label>
+          <label>Religion <span class="req">*</span>
+            <input name="religion" required value="Catholique" />
+          </label>
+          <label>Sacrement(s) reçu(s)
+            <input name="sacrements" placeholder="Ex: Baptême, Confirmation, Communion" />
+          </label>
+          <label>Profession actuelle <span class="req">*</span>
+            <input name="profession" required />
+          </label>
+          <label>Taille (pour T-shirt / kit)
+            <select name="taille">
+              <option value="">-- Sélectionner --</option>
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
+            </select>
+          </label>
+          <label>Adresse du domicile <span class="req">*</span>
+            <input name="adresse_domicile" required class="full" />
+          </label>
+          <label>Téléphone(s) <span class="req">*</span>
+            <input name="telephone" required placeholder="+261 34 ..." />
+          </label>
+          <label>Adresse électronique <span class="req">*</span>
+            <input type="email" name="email" required />
+          </label>
+          <label>Contact d'urgence <span class="req">*</span>
+            <input name="contact_urgence" required placeholder="Nom + téléphone" />
+          </label>
+        </div>
+
+        <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;" />
+        <div class="grid">
+          <label>Diocèse <span class="req">*</span>
+            <input name="diocese" required />
+          </label>
+          <label>Responsabilité dans le Diocèse
+            <input name="resp_diocese" />
+          </label>
+          <label>Paroisse <span class="req">*</span>
+            <input name="paroisse" required />
+          </label>
+          <label>Responsabilité dans la paroisse
+            <input name="resp_paroisse" />
+          </label>
+          <label>Mouvement
+            <input name="mouvement" />
+          </label>
+          <label>Responsabilité dans le mouvement
+            <input name="resp_mouvement" />
+          </label>
+        </div>
+
+        <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;" />
+        <div class="grid">
+          <label>Nom du Père <span class="req">*</span>
+            <input name="nom_pere" required />
+          </label>
+          <label>Nom de la Mère <span class="req">*</span>
+            <input name="nom_mere" required />
+          </label>
+          <label>Nom du tuteur (si applicable)
+            <input name="nom_tuteur" />
+          </label>
+          <label>Contact Parents ou tuteur <span class="req">*</span>
+            <input name="contact_parents_tuteur" required placeholder="Téléphone parents / tuteur" />
+          </label>
         </div>
       </fieldset>
 
+      <!-- BRANCHE 2 : PASSEPORT (SANS STATUT VISA, VALIDITÉ AUTOMATIQUE) -->
       <fieldset>
-        <legend>Branche 2 — Passeport &amp; Visa</legend>
+        <legend>Branche 2 — Passeport</legend>
         <div class="grid">
-          <label>N° Passeport <input name="num_passeport" /></label>
-          <label>Expiration passeport <input type="date" name="exp_passeport" /></label>
-          <label>Validité ≥ 6 mois
-            <select name="validite_passeport">
-              <option value="À vérifier">À vérifier</option>
-              <option value="OK">OK</option>
-              <option value="Expiré">Expiré</option>
+          <label>Situation du passeport <span class="req">*</span>
+            <select name="situation_passeport" id="situationPasseport" required>
+              <option value="Disponible">Passeport disponible</option>
+              <option value="En cours">Passeport en cours de demande / renouvellement</option>
             </select>
           </label>
-          <label>Statut visa
-            <select name="statut_visa">
-              <option value="Non déposé">Non déposé</option>
-              <option value="En cours">En cours</option>
-              <option value="Accordé">Accordé</option>
-            </select>
+          <div id="passportBadgeWrap" style="display:flex;align-items:flex-end;">
+            <span id="passportValidityBadge" class="badge">Validité : saisissez la date d'expiration</span>
+          </div>
+        </div>
+
+        <div id="passportFields" class="grid" style="margin-top:12px;">
+          <label>N° Passeport <span class="req">*</span>
+            <input name="num_passeport" id="numPasseport" required />
+          </label>
+          <label>Date de délivrance <span class="req">*</span>
+            <input type="date" name="date_delivrance_passeport" id="dateDelivrancePasseport" required />
+          </label>
+          <label>Lieu de délivrance <span class="req">*</span>
+            <input name="lieu_delivrance_passeport" id="lieuDelivrancePasseport" required />
+          </label>
+          <label>Date d'expiration <span class="req">*</span>
+            <input type="date" name="exp_passeport" id="expPasseport" required />
           </label>
         </div>
+        <p id="passportHelp" class="note">
+          Règle automatique : le passeport doit être valide au moins <strong>6 mois après le retour des JMJ Séoul 2027</strong> (expiration minimale : <strong>08/02/2028</strong>).
+        </p>
+        <input type="hidden" name="validite_passeport" id="validitePasseportInput" value="À vérifier" />
       </fieldset>
 
+      <!-- BRANCHE 3 : SANTÉ & ASSURANCE -->
       <fieldset>
         <legend>Branche 3 — Santé &amp; Assurance</legend>
         <div class="grid">
-          <label>Groupe sanguin <input name="groupe_sanguin" placeholder="O+" /></label>
+          <label>Groupe sanguin
+            <input name="groupe_sanguin" placeholder="Ex: O+" />
+          </label>
           <label>Assurance voyage
             <select name="assurance">
               <option value="Non">Non</option>
               <option value="Oui">Oui</option>
             </select>
           </label>
-          <label>Allergies / Traitement <input name="allergies" placeholder="Aucune" /></label>
+          <label>Allergies / Traitement particulier
+            <input name="allergies" placeholder="Aucune" />
+          </label>
         </div>
       </fieldset>
 
+      <!-- BRANCHE 4 : PIÈCES JUSTIFICATIVES -->
       <fieldset>
         <legend>Branche 4 — Pièces justificatives (dépôt automatique dans le dossier Drive JMJ27-XXX)</legend>
         <div class="grid">
@@ -91,12 +355,55 @@
         </div>
       </fieldset>
 
+      <!-- BRANCHE 5 : ACOMPTE DÉCLARÉ -->
       <fieldset>
         <legend>Branche 5 — Acompte déclaré (Ar)</legend>
-        <div class="grid">
-          <label>Versement effectué (Ar) <input type="number" name="acompte_verse" min="0" step="1000" value="0" /></label>
-          <label>Observations <input name="observations" /></label>
+        <div class="grid-2">
+          <label>Versement effectué (Ar)
+            <input type="number" name="acompte_verse" min="0" step="1000" value="0" />
+          </label>
+          <label>Observations
+            <input name="observations" />
+          </label>
         </div>
+      </fieldset>
+
+      <!-- BRANCHE 6 : DÉCLARATIONS & ENGAGEMENTS (ISSUS DU FICHIER WORD) -->
+      <fieldset>
+        <legend>Branche 6 — Déclarations &amp; Lettres d'engagement</legend>
+
+        <div class="commitment-box">
+          <strong>Certification &amp; Autorisation (Fiche d'inscription) :</strong>
+          Je certifie sur l’honneur l’exactitude des informations fournies dans cette fiche. J’autorise l’équipe organisatrice à traiter ces données pour la préparation des JMJ Séoul et Madagascar ainsi que pour les activités et besoins de la pastorale des jeunes, et j’autorise la publication et l’utilisation de mes photos et informations dans les supports de communication liés aux JMJ et à la pastorale des jeunes.
+        </div>
+        <label class="check-row" style="margin-bottom:14px;">
+          <input type="checkbox" name="accept_rgpd_photo" value="Oui" required />
+          <span>J'accepte et je certifie sur l'honneur l'exactitude des informations ainsi que l'autorisation de traitement des données et de droit à l'image. <span class="req">*</span></span>
+        </label>
+
+        <div class="commitment-box">
+          <strong>Lettre d'engagement JMJ Séoul 2027 (03 au 08 août 2027) :</strong>
+          <ul>
+            <li>Respecter les principes et règles établis par la Fédération Nationale Catholique des Jeunes (VPKT) et la Conférence Épiscopale de Madagascar.</li>
+            <li>Participer à tous les programmes avant et après les JMJ (préparation, rencontres par diocèse, approfondissement, rapport et évaluation).</li>
+            <li>Retourner obligatoirement avec la délégation officielle de Madagascar après les JMJ.</li>
+            <li>M'engager volontairement à la promotion de la pastorale des jeunes à Madagascar, notamment pour la préparation, la réalisation et l'évaluation des JMJ Mada XI à Toamasina.</li>
+            <li>Partager les expériences acquises et richesses spirituelles puisées durant les JMJ.</li>
+          </ul>
+        </div>
+        <label class="check-row" style="margin-bottom:14px;">
+          <input type="checkbox" name="accept_engagement_jmj" value="Oui" required />
+          <span>Je souscris pleinement à la Lettre d'engagement ci-dessus (adressée au Bureau VDKT/Mouvement, à l'Évêque du diocèse local et au Bureau VPKT). <span class="req">*</span></span>
+        </label>
+
+        <div class="commitment-box">
+          <strong>Lettre d'engagement de retour :</strong>
+          Je m’engage à quitter le territoire de la République de Corée avant l’expiration du Visa si celui-ci m’est délivré, et j’atteste sur l’honneur que cette déclaration est sincère.
+        </div>
+        <label class="check-row">
+          <input type="checkbox" name="accept_engagement_retour" value="Oui" required />
+          <span>J'accepte et je signe électroniquement la Lettre d'engagement de retour. <span class="req">*</span></span>
+        </label>
       </fieldset>
 
       <button type="submit" id="submitBtn">Envoyer l'inscription et déposer les fichiers</button>
@@ -105,8 +412,78 @@
   </div>
 
   <script>
-    // Remplacer par l'URL Web App déployée depuis Google Apps Script
+    // Remplacer par l'URL Web App déployée depuis Google Apps Script (/exec)
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBBh3ja4oj2ohzroKbfn2AaAFr1iaA9HDS1DnfcnLEjZAW49ar1Vvfzgdtrt0ZO2I5gg/exec';
+
+    // Date minimale d'expiration : 6 mois après la fin des JMJ (08/08/2027 -> 08/02/2028)
+    const MIN_PASSPORT_EXP = new Date('2028-02-08T00:00:00');
+
+    const etatCivilSelect = document.getElementById('etatCivilSelect');
+    const etatCivilAutreWrap = document.getElementById('etatCivilAutreWrap');
+    const conjointWrap = document.getElementById('conjointWrap');
+
+    etatCivilSelect.addEventListener('change', () => {
+      const v = etatCivilSelect.value;
+      etatCivilAutreWrap.classList.toggle('hidden', v !== 'Autre');
+      conjointWrap.classList.toggle('hidden', v !== 'Marié(e)');
+    });
+
+    const situationPasseport = document.getElementById('situationPasseport');
+    const passportFields = document.getElementById('passportFields');
+    const numPasseport = document.getElementById('numPasseport');
+    const dateDelivrancePasseport = document.getElementById('dateDelivrancePasseport');
+    const lieuDelivrancePasseport = document.getElementById('lieuDelivrancePasseport');
+    const expPasseport = document.getElementById('expPasseport');
+    const badge = document.getElementById('passportValidityBadge');
+    const passportHelp = document.getElementById('passportHelp');
+    const validiteInput = document.getElementById('validitePasseportInput');
+
+    function updatePassportValidation() {
+      const mode = situationPasseport.value;
+      if (mode === 'En cours') {
+        passportFields.classList.add('hidden');
+        numPasseport.required = false;
+        dateDelivrancePasseport.required = false;
+        lieuDelivrancePasseport.required = false;
+        expPasseport.required = false;
+        badge.className = 'badge warn';
+        badge.textContent = 'Passeport en cours de demande';
+        validiteInput.value = 'En cours';
+        passportHelp.textContent = 'Vous pourrez déposer le numéro et la copie dès la réception de votre passeport.';
+        return true;
+      }
+
+      passportFields.classList.remove('hidden');
+      numPasseport.required = true;
+      dateDelivrancePasseport.required = true;
+      lieuDelivrancePasseport.required = true;
+      expPasseport.required = true;
+
+      if (!expPasseport.value) {
+        badge.className = 'badge';
+        badge.textContent = 'Validité : saisissez la date d’expiration';
+        validiteInput.value = 'À vérifier';
+        passportHelp.innerHTML = 'Règle automatique : le passeport doit être valide au moins <strong>6 mois après le retour des JMJ Séoul 2027</strong> (expiration minimale : <strong>08/02/2028</strong>).';
+        return false;
+      }
+
+      const expDate = new Date(expPasseport.value + 'T00:00:00');
+      if (expDate >= MIN_PASSPORT_EXP) {
+        badge.className = 'badge ok';
+        badge.textContent = 'Validité OK (≥ 6 mois après retour)';
+        validiteInput.value = 'OK';
+        return true;
+      } else {
+        badge.className = 'badge err';
+        badge.textContent = 'Expiré / Insuffisant (< 08/02/2028)';
+        validiteInput.value = 'Expiré';
+        return false;
+      }
+    }
+
+    situationPasseport.addEventListener('change', updatePassportValidation);
+    expPasseport.addEventListener('change', updatePassportValidation);
+    updatePassportValidation();
 
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
@@ -121,6 +498,14 @@
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
       const fb = document.getElementById('feedback');
+
+      if (!updatePassportValidation() && situationPasseport.value === 'Disponible') {
+        fb.className = 'msg err';
+        fb.textContent = 'Veuillez renseigner un passeport valide (expiration au moins le 08/02/2028) ou sélectionner « Passeport en cours de demande / renouvellement ».';
+        expPasseport.focus();
+        return;
+      }
+
       btn.disabled = true;
       fb.className = 'msg';
       fb.textContent = 'Envoi en cours...';
@@ -128,6 +513,12 @@
       try {
         const formData = new FormData(e.target);
         const payload = Object.fromEntries(formData.entries());
+
+        // Compatibilité avec le champ nom_prenoms du script Apps Script
+        payload.nom_prenoms = `${(payload.nom || '').trim()} ${(payload.prenoms || '').trim()}`.trim();
+        payload.diocese_paroisse = `${(payload.diocese || '').trim()} / ${(payload.paroisse || '').trim()}`.trim();
+        // Le matricule est laissé vide pour génération automatique côté serveur
+        payload.matricule = '';
         payload.files = [];
 
         const fileInputs = e.target.querySelectorAll('input[type="file"]');
@@ -152,10 +543,11 @@
         if (!data.ok) throw new Error(data.error || 'Erreur inconnue');
 
         fb.className = 'msg ok';
-        fb.innerHTML = `Inscription enregistrée (<strong>${data.matricule}</strong>). ` +
+        fb.innerHTML = `Inscription enregistrée. Votre matricule automatique : <strong>${data.matricule}</strong>. ` +
           `<a href="${data.folderUrl}" target="_blank" rel="noopener">Ouvrir le dossier Drive</a> ` +
           `(${data.filesSaved.length} fichier(s) déposé(s)).`;
         e.target.reset();
+        updatePassportValidation();
       } catch (err) {
         fb.className = 'msg err';
         fb.textContent = 'Échec de l’envoi : ' + err.message;
