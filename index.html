@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscription Pèlerins — JMJ Séoul 2027 (VPKT Madagascar)</title>
+  <style>
+    :root { --navy: #1b365d; --slate: #334e68; --bg: #f4f7fa; --card: #ffffff; --border: #cbd5e1; --ok: #166534; --ok-bg: #dcfce7; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: #0f172a; margin: 0; padding: 24px; }
+    .wrap { max-width: 820px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(15,23,42,.06); }
+    header { background: linear-gradient(135deg, var(--navy), var(--slate)); color: #fff; padding: 24px; }
+    header h1 { margin: 0 0 6px; font-size: 20px; }
+    header p { margin: 0; font-size: 13px; opacity: .9; }
+    form { padding: 24px; display: grid; gap: 20px; }
+    fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+    legend { font-weight: 700; color: var(--navy); padding: 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+    input, select, textarea { padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+    button { background: var(--navy); color: #fff; border: none; padding: 12px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 15px; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .msg { padding: 12px 16px; border-radius: 8px; display: none; font-size: 14px; }
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+    .msg.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Inscription &amp; Dépôt de Dossiers — JMJ Séoul 2027</h1>
+      <p>VPKT Madagascar • Tarif de référence : 16 906 000 Ar (440 $ Saram-pivahinianana + 14 750 000 Ar frais d'organisation)</p>
+    </header>
+    <form id="inscriptionForm">
+      <fieldset>
+        <legend>Branche 1 — Identité &amp; Contact</legend>
+        <div class="grid">
+          <label>Matricule (optionnel si nouveau) <input name="matricule" placeholder="JMJ27-003" /></label>
+          <label>Nom &amp; Prénoms * <input name="nom_prenoms" required /></label>
+          <label>Date de naissance * <input type="date" name="date_naissance" required /></label>
+          <label>Diocèse / Paroisse * <input name="diocese_paroisse" required /></label>
+          <label>Téléphone * <input name="telephone" required /></label>
+          <label>Email * <input type="email" name="email" required /></label>
+          <label>Contact urgence <input name="contact_urgence" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Branche 2 — Passeport &amp; Visa</legend>
+        <div class="grid">
+          <label>N° Passeport <input name="num_passeport" /></label>
+          <label>Expiration passeport <input type="date" name="exp_passeport" /></label>
+          <label>Validité ≥ 6 mois
+            <select name="validite_passeport">
+              <option value="À vérifier">À vérifier</option>
+              <option value="OK">OK</option>
+              <option value="Expiré">Expiré</option>
+            </select>
+          </label>
+          <label>Statut visa
+            <select name="statut_visa">
+              <option value="Non déposé">Non déposé</option>
+              <option value="En cours">En cours</option>
+              <option value="Accordé">Accordé</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Branche 3 — Santé &amp; Assurance</legend>
+        <div class="grid">
+          <label>Groupe sanguin <input name="groupe_sanguin" placeholder="O+" /></label>
+          <label>Assurance voyage
+            <select name="assurance">
+              <option value="Non">Non</option>
+              <option value="Oui">Oui</option>
+            </select>
+          </label>
+          <label>Allergies / Traitement <input name="allergies" placeholder="Aucune" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Branche 4 — Pièces justificatives (dépôt automatique dans le dossier Drive JMJ27-XXX)</legend>
+        <div class="grid">
+          <label>Photo d'identité <input type="file" data-field="photo_id" accept="image/*" /></label>
+          <label>Copie passeport <input type="file" data-field="copie_passeport" accept="image/*,application/pdf" /></label>
+          <label>Lettre curé / aumônier <input type="file" data-field="lettre_cure" accept="image/*,application/pdf" /></label>
+          <label>Fiche médicale <input type="file" data-field="fiche_medicale" accept="image/*,application/pdf" /></label>
+          <label>Autorisation parentale (si mineur) <input type="file" data-field="autorisation_parent" accept="image/*,application/pdf" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Branche 5 — Acompte déclaré (Ar)</legend>
+        <div class="grid">
+          <label>Versement effectué (Ar) <input type="number" name="acompte_verse" min="0" step="1000" value="0" /></label>
+          <label>Observations <input name="observations" /></label>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="submitBtn">Envoyer l'inscription et déposer les fichiers</button>
+      <div id="feedback" class="msg"></div>
+    </form>
+  </div>
+
+  <script>
+    // Remplacer par l'URL Web App déployée depuis Google Apps Script
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBBh3ja4oj2ohzroKbfn2AaAFr1iaA9HDS1DnfcnLEjZAW49ar1Vvfzgdtrt0ZO2I5gg/exec';
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('inscriptionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const fb = document.getElementById('feedback');
+      btn.disabled = true;
+      fb.className = 'msg';
+      fb.textContent = 'Envoi en cours...';
+
+      try {
+        const formData = new FormData(e.target);
+        const payload = Object.fromEntries(formData.entries());
+        payload.files = [];
+
+        const fileInputs = e.target.querySelectorAll('input[type="file"]');
+        for (const inp of fileInputs) {
+          const f = inp.files && inp.files[0];
+          if (f) {
+            payload.files.push({
+              field: inp.dataset.field,
+              name: f.name,
+              mimeType: f.type || 'application/octet-stream',
+              base64: await fileToBase64(f)
+            });
+          }
+        }
+
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Erreur inconnue');
+
+        fb.className = 'msg ok';
+        fb.innerHTML = `Inscription enregistrée (<strong>${data.matricule}</strong>). ` +
+          `<a href="${data.folderUrl}" target="_blank" rel="noopener">Ouvrir le dossier Drive</a> ` +
+          `(${data.filesSaved.length} fichier(s) déposé(s)).`;
+        e.target.reset();
+      } catch (err) {
+        fb.className = 'msg err';
+        fb.textContent = 'Échec de l’envoi : ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
